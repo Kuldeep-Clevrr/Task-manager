@@ -1,0 +1,19 @@
+{
+  "name": "projectflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Project and task management app with role-based access control.",
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @projectflow/backend & npm run dev --workspace @projectflow/frontend",
+    "build": "npm run build --workspace @projectflow/frontend",
+    "start": "npm run start --workspace @projectflow/backend",
+    "lint": "npm run lint --workspace @projectflow/backend && npm run lint --workspace @projectflow/frontend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
