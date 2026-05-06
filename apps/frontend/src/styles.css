@@ -20,9 +20,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    linear-gradient(180deg, rgba(247, 243, 234, 0.96), rgba(247, 243, 234, 1)),
-    radial-gradient(circle at top left, rgba(182, 109, 59, 0.12), transparent 34%),
-    radial-gradient(circle at top right, rgba(47, 111, 94, 0.14), transparent 36%);
+    linear-gradient(135deg, rgba(247, 243, 234, 0.98), rgba(242, 235, 221, 0.94) 45%, rgba(247, 243, 234, 1)),
+    radial-gradient(circle at top left, rgba(182, 109, 59, 0.16), transparent 34%),
+    radial-gradient(circle at top right, rgba(47, 111, 94, 0.16), transparent 36%);
 }
 
 button,
@@ -34,4 +34,35 @@ select {
 
 .focus-ring {
   @apply focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2 focus:ring-offset-bone;
+}
+
+.premium-panel {
+  @apply border border-stone/80 bg-white/60 shadow-soft backdrop-blur;
+}
+
+.lift-card {
+  @apply transition duration-200 ease-out hover:-translate-y-1 hover:border-ink/20 hover:bg-white/80 hover:shadow-soft;
+}
+
+.soft-input {
+  @apply focus-ring min-h-11 w-full rounded-md border border-stone/80 bg-white/75 px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-ink/35 hover:border-ink/25 hover:bg-white;
+}
+
+.soft-select {
+  @apply focus-ring min-h-11 w-full appearance-none rounded-md border border-stone/80 bg-white/75 bg-[linear-gradient(45deg,transparent_50%,#111111_50%),linear-gradient(135deg,#111111_50%,transparent_50%)] bg-[length:6px_6px,6px_6px] bg-[position:calc(100%-18px)_50%,calc(100%-13px)_50%] bg-no-repeat px-3.5 py-2.5 pr-10 text-sm text-ink shadow-sm transition hover:border-ink/25 hover:bg-white;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 420ms ease-out both;
 }

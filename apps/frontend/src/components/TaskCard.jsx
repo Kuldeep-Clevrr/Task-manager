@@ -4,7 +4,7 @@ import { PriorityBadge, StatusBadge } from "./StatusBadge.jsx";
 
 export function TaskCard({ task, actions }) {
   return (
-    <article className="rounded-md border border-stone bg-white/65 p-4 shadow-sm">
+    <article className="lift-card rounded-md border border-stone/80 bg-white/65 p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-semibold text-ink">{task.title}</h3>

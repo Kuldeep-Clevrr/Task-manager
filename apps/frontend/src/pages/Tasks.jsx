@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client.js";
 import { Button } from "../components/Button.jsx";
 import { EmptyState } from "../components/EmptyState.jsx";
-import { Field, inputClass } from "../components/Field.jsx";
+import { Field, inputClass, selectClass } from "../components/Field.jsx";
 import { TaskCard } from "../components/TaskCard.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -109,12 +109,12 @@ export function Tasks() {
       {error ? <p className="rounded-md bg-wine/10 px-4 py-3 text-sm font-medium text-wine">{error}</p> : null}
 
       {isAdmin ? (
-        <section className="rounded-md border border-stone bg-white/60 p-5 shadow-sm">
+        <section className="premium-panel rounded-md p-5">
           <h2 className="mb-5 text-lg font-semibold text-ink">Create task</h2>
           <form className="grid gap-4 lg:grid-cols-3" onSubmit={handleSubmit}>
             <Field label="Title">
               <input
-                className={inputClass}
+                className={selectClass}
                 value={form.title}
                 onChange={(event) => setForm({ ...form, title: event.target.value })}
                 required
@@ -122,7 +122,7 @@ export function Tasks() {
             </Field>
             <Field label="Project">
               <select
-                className={inputClass}
+                className={selectClass}
                 value={form.project}
                 onChange={(event) => setForm({ ...form, project: event.target.value, assignee: "" })}
                 required
@@ -137,7 +137,7 @@ export function Tasks() {
             </Field>
             <Field label="Assignee">
               <select
-                className={inputClass}
+                className={selectClass}
                 value={form.assignee}
                 onChange={(event) => setForm({ ...form, assignee: event.target.value })}
                 required
@@ -188,9 +188,9 @@ export function Tasks() {
         </section>
       ) : null}
 
-      <section className="flex flex-wrap gap-3 rounded-md border border-stone bg-white/50 p-3">
+      <section className="premium-panel flex flex-wrap gap-3 rounded-md p-3">
         <select
-          className={`${inputClass} max-w-56`}
+          className={`${selectClass} max-w-56`}
           value={filters.status}
           onChange={(event) => setFilters({ ...filters, status: event.target.value })}
         >
@@ -200,7 +200,7 @@ export function Tasks() {
           <option value="done">Done</option>
         </select>
         <select
-          className={`${inputClass} max-w-64`}
+          className={`${selectClass} max-w-64`}
           value={filters.project}
           onChange={(event) => setFilters({ ...filters, project: event.target.value })}
         >

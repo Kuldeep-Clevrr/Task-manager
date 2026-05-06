@@ -103,7 +103,7 @@ export function Projects() {
       {error ? <p className="rounded-md bg-wine/10 px-4 py-3 text-sm font-medium text-wine">{error}</p> : null}
 
       {isAdmin ? (
-        <section className="rounded-md border border-stone bg-white/60 p-5 shadow-sm">
+        <section className="premium-panel rounded-md p-5">
           <div className="mb-5 flex items-center justify-between gap-4">
             <h2 className="text-lg font-semibold text-ink">{editingId ? "Update project" : "Create project"}</h2>
             {editingId ? (
@@ -143,7 +143,7 @@ export function Projects() {
                     key={user._id}
                     type="button"
                     onClick={() => toggleMember(user._id)}
-                    className={`focus-ring rounded-md border px-3 py-2 text-sm font-medium transition ${
+                    className={`focus-ring rounded-md border px-3 py-2 text-sm font-medium shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${
                       form.members.includes(user._id)
                         ? "border-moss bg-moss text-white"
                         : "border-stone bg-bone/70 text-ink hover:bg-white"
@@ -164,7 +164,7 @@ export function Projects() {
           <EmptyState title="No projects yet" body="Admins can create a project and add members to begin tracking work." />
         ) : null}
         {projects.map((project) => (
-          <article key={project._id} className="rounded-md border border-stone bg-white/65 p-5 shadow-sm">
+          <article key={project._id} className="lift-card rounded-md border border-stone/80 bg-white/65 p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h3 className="text-xl font-semibold text-ink">{project.name}</h3>
@@ -180,7 +180,10 @@ export function Projects() {
             <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-ink/60">
               <UsersRound size={17} />
               {project.members?.slice(0, 5).map((member) => (
-                <span key={member._id} className="grid h-8 w-8 place-items-center rounded-md bg-ink text-xs font-bold text-bone">
+                <span
+                  key={member._id}
+                  className="grid h-8 w-8 place-items-center rounded-md bg-ink text-xs font-bold text-bone shadow-sm"
+                >
                   {initials(member.name)}
                 </span>
               ))}

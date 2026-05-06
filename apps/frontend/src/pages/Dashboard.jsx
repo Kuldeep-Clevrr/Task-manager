@@ -52,10 +52,10 @@ export function Dashboard() {
         {metrics.map(([key, label, value]) => {
           const Icon = metricIcons[key];
           return (
-            <div key={key} className="rounded-md border border-stone bg-white/65 p-5 shadow-sm">
+            <div key={key} className="lift-card rounded-md border border-stone/80 bg-white/65 p-5 shadow-sm">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-sm font-medium text-ink/60">{label}</p>
-                <span className="grid h-9 w-9 place-items-center rounded-md bg-ink text-bone">
+                <span className="grid h-9 w-9 place-items-center rounded-md bg-ink text-bone shadow-md shadow-ink/15">
                   <Icon size={18} />
                 </span>
               </div>
